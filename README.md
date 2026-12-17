@@ -156,6 +156,28 @@ Configure `.env` in the project root:
 
 ---
 
+## 🐳 Docker & GitHub Container Registry (GHCR)
+
+Pushing to `main` runs the GitHub Actions workflow (`.github/workflows/deploy.yml`), which executes the backend test suite, builds the frontend, and publishes a production container image to `ghcr.io/janithe36/jani.pxl:latest`.
+
+Run locally with Docker:
+
+```bash
+docker build -t pixelclean .
+docker run -p 8000:8000 -e SESSION_TOKEN_SALT="change-me-in-production" pixelclean
+```
+
+Or pull from GHCR:
+
+```bash
+docker pull ghcr.io/janithe36/jani.pxl:latest
+docker run -p 8000:8000 -e SESSION_TOKEN_SALT="change-me-in-production" ghcr.io/janithe36/jani.pxl:latest
+```
+
+The single container serves both the compiled React frontend and the FastAPI backend on port `8000` (or `$PORT` when deployed to Render, Railway, Fly.io, or Cloud Run).
+
+---
+
 ## 🔒 Privacy & Limitations Notice
 
 - **Processing Scope:** The Neural CV engine processes images locally in server memory. When Gemini AI is configured and selected, images are sent over HTTPS to Google Cloud.
