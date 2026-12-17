@@ -1,0 +1,27 @@
+# Python & virtual environments
+.venv/
+.uv-python/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+*.egg-info/
+
+# Node & frontend build output
+node_modules/
+frontend/dist/
+dist/
+*.local
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Runtime uploaded/processed image storage
+backend/storage/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
